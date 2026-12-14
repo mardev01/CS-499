@@ -1,0 +1,12 @@
+<h2 class="h4 mb-3">Trip Listing</h2>
+
+<p *ngIf="errorMessage" class="alert alert-danger">
+  {{ errorMessage }}
+</p>
+
+<div class="row g-4">
+  <div *ngFor="let trip of trips"
+       class="col-12 col-md-6 col-lg-4">
+    <app-trip-card [trip]="trip"></app-trip-card>
+  </div>
+</div>
