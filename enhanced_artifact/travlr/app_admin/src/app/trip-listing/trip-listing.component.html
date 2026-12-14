@@ -1,0 +1,56 @@
+<h2 class="h4 mb-3">Trip Listing</h2>
+
+<form class="row g-3 align-items-end mb-4" (ngSubmit)="applyFilters()">
+  <div class="col-12 col-md-4">
+    <label for="resortFilter" class="form-label">Resort</label>
+    <select id="resortFilter" name="resortFilter" class="form-select"
+            [(ngModel)]="selectedResort">
+      <option value="">All resorts</option>
+      <option *ngFor="let resort of availableResorts" [value]="resort">{{ resort }}</option>
+    </select>
+  </div>
+
+  <div class="col-6 col-md-2">
+    <label for="minPrice" class="form-label">Minimum price</label>
+    <input id="minPrice" name="minPrice" type="number" min="0" step="0.01"
+           class="form-control" [(ngModel)]="minPrice">
+  </div>
+
+  <div class="col-6 col-md-2">
+    <label for="maxPrice" class="form-label">Maximum price</label>
+    <input id="maxPrice" name="maxPrice" type="number" min="0" step="0.01"
+           class="form-control" [(ngModel)]="maxPrice">
+  </div>
+
+  <div class="col-12 col-md-4 d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Filter trips</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="clearFilters()">Clear</button>
+  </div>
+</form>
+
+<div class="mb-3">
+  <label for="priceSort" class="form-label">Sort displayed trips</label>
+  <select id="priceSort" class="form-select" #priceSort
+          [value]="sortOption" (change)="sortTrips(priceSort.value)">
+    <option value="default">Default order</option>
+    <option value="lowToHigh">Price: Low to High</option>
+    <option value="highToLow">Price: High to Low</option>
+  </select>
+</div>
+
+<p *ngIf="errorMessage" class="alert alert-danger">
+  {{ errorMessage }}
+</p>
+
+<p *ngIf="isLoading" class="text-secondary">Loading trips...</p>
+
+<p *ngIf="!isLoading && !errorMessage && trips.length === 0" class="alert alert-info">
+  No trips match the selected filters.
+</p>
+
+<div class="row g-4">
+  <div *ngFor="let trip of trips"
+       class="col-12 col-md-6 col-lg-4">
+    <app-trip-card [trip]="trip"></app-trip-card>
+  </div>
+</div>

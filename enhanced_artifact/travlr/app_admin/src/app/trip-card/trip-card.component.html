@@ -1,0 +1,20 @@
+<article class="card h-100 shadow-sm">
+  <img [src]="'assets/images/' + trip.image"
+       [alt]="trip.name"
+       class="card-img-top"
+       style="height: 200px; object-fit: cover;">
+
+  <div class="card-body">
+    <h3 class="card-title h5">{{ trip.name }}</h3>
+
+    <p class="text-secondary">{{ trip.resort }}</p>
+
+    <p>
+      {{ trip.length }}<br>
+      <strong>{{ trip.perPerson | currency:'USD':'symbol' }}</strong>
+      per person
+    </p>
+
+    <div [innerHTML]="trip.description"></div>
+  </div>
+</article>
